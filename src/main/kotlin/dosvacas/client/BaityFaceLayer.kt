@@ -60,8 +60,9 @@ class BaityFaceLayer<S : LivingEntityRenderState>(
         val LOOKS: Map<BaityFace, Look> = mapOf(
             // Baby head box: y from -4.569 to 1.431 pixels, snout at z = -5.8333
             BaityFace.CALF to Look("baity_face", size = 0.75f, centerY = -1.569f / 16, frontZ = -6.0f / 16),
-            // Adult head box: y from -4 to 4 pixels, snout at z = -7
-            BaityFace.HAPPY to Look("baity_happy", size = 0.75f, centerY = 0f, frontZ = -7.2f / 16),
+            // Adult head box: the face is 8×8 pixels (x and y from -4 to 4), snout at z = -7.
+            // Covers exactly the cow's face, just in front of the snout
+            BaityFace.HAPPY to Look("baity_happy", size = 8f / 16, centerY = 0f, frontZ = -7.1f / 16),
         )
     }
 }

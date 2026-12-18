@@ -30,8 +30,10 @@
 - 2026-12-18: **audio**: «Imagina que tienes dos vacas» del vídeo de BaityBait «Los videojuegos
   hacen trampa» (https://www.youtube.com/watch?v=lhZ8YyHZpc0, 3:46,18–3:47,62), en `.ogg` mono a
   44,1 kHz, normalizado.
+- 2026-12-18: la **cara feliz** de las adultas tapa **exactamente la cara de la vaca** (8×8 píxeles
+  del modelo, 0,5 bloques), no más.
 
 ## Abierto
 
-1. **Tamaño y sitio de las caras:** de partida, 0,75 bloques centradas en la cabeza
-   (`BaityFaceLayer.LOOKS`); al usuario le parece bien con las imágenes reales.
+1. **Tamaño y sitio de la cara del ternero:** 0,75 bloques centrada en la cabeza
+   (`BaityFaceLayer.LOOKS`), probada con la imagen real.
