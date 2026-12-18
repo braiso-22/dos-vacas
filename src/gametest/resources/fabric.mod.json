@@ -9,7 +9,8 @@
       "dosvacas.gametest.DosVacasGameTests"
     ],
     "fabric-client-gametest": [
-      "dosvacas.gametest.DosVacasClientGameTests"
+      "dosvacas.gametest.DosVacasClientGameTests",
+      "dosvacas.gametest.GalleryClientGameTest"
     ]
   },
   "depends": {
