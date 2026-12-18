@@ -5,7 +5,10 @@
   "mixins": [
     "AnimalMixin"
   ],
-  "client": [],
+  "client": [
+    "LivingEntityRendererMixin",
+    "LivingEntityRenderStateMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

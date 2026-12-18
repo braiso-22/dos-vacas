@@ -3,7 +3,7 @@
 A joke mod in honour of Baity Bait. When two cows breed:
 
 - you hear **«Imagina que tienes 2 vacas»**;
-- instead of hearts, cows show **«baitys»**, Baity's avatar;
+- cows in love wear **happy Baity's face** and show tiny animated **«baitys»** instead of hearts;
 - the calf wears **Baity's face** until it grows up.
 
 Works with cows (all their variants) and mooshrooms; other animals keep their hearts.

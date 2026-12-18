@@ -7,6 +7,7 @@ Baity Bait:
 2. En vez de los **corazones** de vanilla salen **«baitys»**: partículas con el avatar de Baity.
 3. El **ternero** lleva **la cara de Baity** (una imagen 2D plana delante de la cabeza) **hasta que
    se hace adulto**.
+4. Las **vacas adultas enamoradas** llevan la cara de **Baity feliz** hasta que crían o se les pasa.
 
 Las decisiones están en [requisitos/vacas.md](requisitos/vacas.md).
 
@@ -40,7 +41,9 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     T[Trigo a una vaca o champiñaca] --> L[Vaca enamorada]
-    L -->|en vez de HEART| B1[Partículas «baity»]
+    L -->|en vez de HEART| B1[Partículas «baity» animadas]
+    L --> FE[Cara de Baity feliz]
+    FE -->|cría o se le pasa| NV[Cara de vaca]
     L --> N[Nace el ternero]
     N --> AU[Suena «Imagina que tienes 2 vacas»]
     N --> B2[Partículas «baity»]
@@ -58,16 +61,24 @@ classDiagram
         isCow(entityTypeId)
         replacesHearts(entityTypeId)
         playsAudioOnBirth(entityTypeId)
-        showsFace(entityTypeId, isBaby)
+        faceFor(entityTypeId, isBaby, inLove) BaityFace?
+    }
+    class BaityAnimation {
+        <<domain>>
+        frameAt(ageTicks)
     }
     class AnimalMixin {
         <<mixin de Animal>>
         aiStep / handleEntityEvent: partícula
+        aiStep TAIL: sincroniza «enamorada»
         finalizeSpawnChildFromBreeding: TAIL
     }
     class BaityCow {
         particleFor(animal, particle)
         onBirth(level, parent)
+        syncInLove(animal)
+        isInLove(entity)
+        loveStore: attachment del loader
     }
     class BaityFaceLayer {
         <<cliente>>
@@ -86,5 +97,6 @@ classDiagram
 | Pieza | Cómo | Lado |
 |---|---|---|
 | Audio | `SoundEvent` `dos_vacas:imagina` (alcance variable: 16 bloques), categoría `NEUTRAL`; se reproduce en el servidor al final de `finalizeSpawnChildFromBreeding` | común |
-| Partículas «baity» | `ParticleType` `dos_vacas:baity` con el proveedor de `HeartParticle` (mismo comportamiento); `AnimalMixin` cambia `HEART` por ella en vacas | común + cliente |
-| Cara del ternero | `BaityFaceLayer`: un quad con `entityCutoutCull` pegado a la cabeza (`translateAndRotate`), solo si `isBaby` | cliente |
+| Partículas «baity» | `ParticleType` `dos_vacas:baity`; `BaityParticle` se comporta como `HeartParticle` y pasa los 54 fotogramas del emote; `AnimalMixin` cambia `HEART` por ella en vacas | común + cliente |
+| «Enamorada» en el cliente | *attachment* sincronizado `dos_vacas:in_love` (Fabric Data Attachment / NeoForge `AttachmentType`), puesto por `AnimalMixin` cada tick; `LivingEntityRendererMixin` lo copia al render state | común + cliente |
+| Caras | `BaityFaceLayer`: un quad con `entityCutoutCull` pegado a la cabeza (`translateAndRotate`); la del ternero si `isBaby`, la feliz si está enamorada | cliente |

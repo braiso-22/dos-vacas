@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Vanilla shows hearts while an animal is in love (aiStep) and when it breeds (entity event 18,
- * handleEntityEvent), and finishes every breeding in finalizeSpawnChildFromBreeding.
+ * handleEntityEvent), and finishes every breeding in finalizeSpawnChildFromBreeding. «In love»
+ * stays on the server: cows send it to the client here, for Baity's happy face.
  */
 @Mixin(Animal.class)
 public abstract class AnimalMixin {
@@ -33,5 +34,11 @@ public abstract class AnimalMixin {
     @Inject(method = "finalizeSpawnChildFromBreeding", at = @At("TAIL"))
     private void dosVacas$imagina(ServerLevel level, Animal partner, @Nullable AgeableMob offspring, CallbackInfo ci) {
         BaityCow.onBirth(level, (Animal) (Object) this);
+    }
+
+    @Inject(method = "aiStep", at = @At("TAIL"))
+    private void dosVacas$syncInLove(CallbackInfo ci) {
+        Animal self = (Animal) (Object) this;
+        if (!self.level().isClientSide()) BaityCow.syncInLove(self);
     }
 }

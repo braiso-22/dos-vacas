@@ -41,6 +41,14 @@ class DosVacasClientGameTests : FabricClientGameTest {
             }
             context.waitTicks(4)
             context.takeScreenshot("dos-vacas-baitys")
+
+            // Adults in love wear the happy face
+            server.runOnServer<RuntimeException> { s ->
+                s.overworld().getEntities(null, net.minecraft.world.phys.AABB(-10.0, -70.0, -10.0, 10.0, -50.0, 10.0))
+                    .filterIsInstance<Animal>().filter { !it.isBaby }.forEach { it.setInLove(null) }
+            }
+            context.waitTicks(20)
+            context.takeScreenshot("dos-vacas-adulta-enamorada")
         }
     }
 

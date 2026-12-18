@@ -6,7 +6,7 @@ import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback
 import net.minecraft.client.model.EntityModel
-import net.minecraft.client.particle.HeartParticle
+import dosvacas.client.BaityParticle
 import net.minecraft.client.renderer.entity.CowRenderer
 import net.minecraft.client.renderer.entity.MushroomCowRenderer
 import net.minecraft.client.renderer.entity.layers.RenderLayer
@@ -14,8 +14,8 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState
 
 object DosVacasFabricClient : ClientModInitializer {
     override fun onInitializeClient() {
-        // «Baitys» behave exactly like hearts: only the texture changes
-        ParticleProviderRegistry.getInstance().register(ModContent.BAITY) { sprites -> HeartParticle.Provider(sprites) }
+        // «Baitys» behave like hearts, playing the emote
+        ParticleProviderRegistry.getInstance().register(ModContent.BAITY) { sprites -> BaityParticle.Provider(sprites) }
         LivingEntityRenderLayerRegistrationCallback.EVENT.register { type, renderer, helper, _ ->
             val id = BaityCow.typeId(type)
             when (renderer) {

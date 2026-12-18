@@ -78,8 +78,11 @@ Joke mod: breeding cows or mooshrooms plays «Imagina que tienes 2 vacas», show
 Bait's avatar) instead of hearts, and calves wear Baity's face until they grow up. Idea:
 `docs/idea.md`; decisions: `docs/requisitos/`.
 
-- Rules in `dosvacas.domain.BaityCows` (by entity type id); `AnimalMixin` → `BaityCow` (particles
-  and sound); `client.BaityFaceLayer` draws the face on the head of cow and mooshroom renderers.
+- Rules in `dosvacas.domain` (`BaityCows`, by entity type id; `BaityAnimation`); `AnimalMixin` →
+  `BaityCow` (particles, sound, syncing «in love»); `client.BaityFaceLayer` draws the faces on the
+  head of cow and mooshroom renderers; `client.BaityParticle` plays the emote.
+- «In love» reaches the client through a synced attachment per loader (`BaityCow.LoveStore`):
+  NeoForge forbids synced entity data on vanilla entities, and Fabric game tests do not catch it.
 - `DosVacasClientGameTests` takes screenshots of the calves and the baitys
   (`versions/<v>-fabric/build/run/clientGameTest/screenshots/`): look at them after touching the face.
 - The audio is a mono `.ogg` (stereo sounds do not fade with distance).

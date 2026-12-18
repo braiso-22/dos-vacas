@@ -1,8 +1,17 @@
 package dosvacas.domain
 
+/** Qué cara de Baity lleva una vaca. */
+enum class BaityFace {
+    /** La cabeza del avatar del canal, en los terneros hasta que crecen. */
+    CALF,
+
+    /** El emote «baityFeliz», en las adultas enamoradas hasta que crían o se les pasa. */
+    HAPPY,
+}
+
 /**
  * Las reglas del mod, sin Minecraft: qué animales cuentan como «vacas» y qué les pasa.
- * Los animales llegan por su id de tipo de entidad (`minecraft:cow`). Ver docs/idea.md.
+ * Los animales llegan por su id de tipo de entidad (`minecraft:cow`). Ver docs/requisitos/vacas.md.
  */
 object BaityCows {
     /** Vaca (con sus variantes templada, cálida y fría, que son el mismo tipo) y champiñaca. */
@@ -16,6 +25,14 @@ object BaityCows {
     /** «Imagina que tienes 2 vacas» suena al nacer un ternero, una vez por cría. */
     fun playsAudioOnBirth(entityTypeId: String): Boolean = isCow(entityTypeId)
 
-    /** Todos los terneros llevan la cara, nazcan como nazcan, hasta hacerse adultos. */
-    fun showsFace(entityTypeId: String, isBaby: Boolean): Boolean = isCow(entityTypeId) && isBaby
+    /**
+     * La cara que lleva una vaca, o ninguna: los terneros (nazcan como nazcan) la del avatar; las
+     * adultas enamoradas, la feliz; las demás, su cara de vaca.
+     */
+    fun faceFor(entityTypeId: String, isBaby: Boolean, inLove: Boolean): BaityFace? = when {
+        !isCow(entityTypeId) -> null
+        isBaby -> BaityFace.CALF
+        inLove -> BaityFace.HAPPY
+        else -> null
+    }
 }

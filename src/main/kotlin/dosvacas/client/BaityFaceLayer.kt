@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import dosvacas.DosVacas
 import dosvacas.domain.BaityCows
+import dosvacas.domain.BaityFace
 import net.minecraft.client.model.animal.cow.CowModel
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.entity.RenderLayerParent
@@ -14,8 +15,8 @@ import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
 
 /**
- * Baity's face: a flat picture in front of a calf's head that turns with it. Only the front
- * shows (culled), so it cannot be seen from behind.
+ * Baity's face ([BaityFaceLayer.Look] per [BaityFace]): a flat picture in front of the head that
+ * turns with it. Only the front shows (culled), so it cannot be seen from behind.
  */
 class BaityFaceLayer<S : LivingEntityRenderState>(
     parent: RenderLayerParent<S, CowModel>,
@@ -23,13 +24,15 @@ class BaityFaceLayer<S : LivingEntityRenderState>(
 ) : RenderLayer<S, CowModel>(parent) {
 
     override fun submit(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector, lightCoords: Int, state: S, yRot: Float, xRot: Float) {
-        if (!BaityCows.showsFace(entityTypeId, state.isBaby) || state.isInvisible) return
+        if (state.isInvisible) return
+        val inLove = (state as InLoveRenderState).dosVacasInLove()
+        val look = BaityCows.faceFor(entityTypeId, state.isBaby, inLove)?.let(LOOKS::getValue) ?: return
         poseStack.pushPose()
         parentModel.head.translateAndRotate(poseStack)
-        poseStack.translate(0.0f, CENTER_Y, FRONT_Z)
-        submitNodeCollector.submitCustomGeometry(poseStack, RENDER_TYPE) { pose, buffer ->
-            val half = SIZE / 2
-            // Model space: y points down and the face looks towards -z
+        poseStack.translate(0.0f, look.centerY, look.frontZ)
+        submitNodeCollector.submitCustomGeometry(poseStack, look.renderType) { pose, buffer ->
+            val half = look.size / 2
+            // Model space: y points down and the face looks towards -z.
             // Counter-clockwise seen from the front (culled from behind); u grows towards -x
             vertex(buffer, pose, lightCoords, half, -half, 1f, 0f)
             vertex(buffer, pose, lightCoords, -half, -half, 0f, 0f)
@@ -48,16 +51,17 @@ class BaityFaceLayer<S : LivingEntityRenderState>(
             .setNormal(pose, 0f, 0f, -1f)
     }
 
-    companion object {
-        val TEXTURE = DosVacas.id("textures/entity/baity_face.png")
-        private val RENDER_TYPE: RenderType = RenderTypes.entityCutoutCull(TEXTURE)
+    /** How a face is drawn. In blocks, from the head's pivot. To be tuned in the game. */
+    class Look(texture: String, val size: Float, val centerY: Float, val frontZ: Float) {
+        val renderType: RenderType = RenderTypes.entityCutoutCull(DosVacas.id("textures/entity/$texture.png"))
+    }
 
-        // In blocks, from the head's pivot. To be tuned with the real picture (docs/idea.md).
-        /** Side of the square picture: about the height of a calf. */
-        const val SIZE = 0.75f
-        /** Centre of the baby head box (y from -4.569 to 1.431 pixels). */
-        const val CENTER_Y = -1.569f / 16
-        /** Just in front of the snout (z = -5.8333 pixels). */
-        const val FRONT_Z = -6.0f / 16
+    companion object {
+        val LOOKS: Map<BaityFace, Look> = mapOf(
+            // Baby head box: y from -4.569 to 1.431 pixels, snout at z = -5.8333
+            BaityFace.CALF to Look("baity_face", size = 0.75f, centerY = -1.569f / 16, frontZ = -6.0f / 16),
+            // Adult head box: y from -4 to 4 pixels, snout at z = -7
+            BaityFace.HAPPY to Look("baity_happy", size = 0.75f, centerY = 0f, frontZ = -7.2f / 16),
+        )
     }
 }

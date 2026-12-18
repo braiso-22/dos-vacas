@@ -11,6 +11,8 @@ import net.minecraft.sounds.SoundEvent
 object ModContent {
     val IMAGINA_ID: Identifier = DosVacas.id("imagina")
     val BAITY_ID: Identifier = DosVacas.id("baity")
+    /** Attachment with a cow's «in love», synced to the client (BaityCow.LoveStore). */
+    val IN_LOVE_ID: Identifier = DosVacas.id("in_love")
 
     /** «Imagina que tienes 2 vacas». Variable range: 16 blocks at volume 1. */
     val IMAGINA: SoundEvent = SoundEvent.createVariableRangeEvent(IMAGINA_ID)

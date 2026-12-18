@@ -40,4 +40,32 @@ class DosVacasGameTests {
             helper.assertTrue(parents.none(Animal::isInLove), "the parents are no longer in love")
         }
     }
+
+    @GameTest(maxTicks = 400)
+    fun cowsTellTheClientWhileTheyAreInLove(helper: GameTestHelper) {
+        val parents = listOf(BlockPos(2, 1, 2), BlockPos(4, 1, 2)).map { helper.spawn(EntityTypes.COW, it) }
+        parents.forEach { it.setInLove(null) }
+
+        helper.runAfterDelay(2) {
+            helper.assertTrue(parents.all { BaityCow.isInLove(it) }, "in love after the wheat")
+            helper.succeedWhen {
+                helper.assertTrue(helper.getEntities(EntityTypes.COW).any { it.isBaby }, "a calf is born")
+                helper.assertTrue(parents.none { BaityCow.isInLove(it) }, "no longer in love after breeding")
+            }
+        }
+    }
+
+    @GameTest
+    fun mooshroomsTellTheClientWhenTheirLoveRunsOut(helper: GameTestHelper) {
+        val mooshroom = helper.spawn(EntityTypes.MOOSHROOM, BlockPos(2, 1, 2))
+        mooshroom.setInLove(null)
+        helper.runAfterDelay(2) {
+            helper.assertTrue(BaityCow.isInLove(mooshroom), "in love after the wheat")
+            mooshroom.resetLove()
+            helper.runAfterDelay(2) {
+                helper.assertFalse(BaityCow.isInLove(mooshroom), "no longer in love")
+                helper.succeed()
+            }
+        }
+    }
 }

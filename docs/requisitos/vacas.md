@@ -19,11 +19,17 @@
 - 2026-12-18: el usuario aporta el **audio** (`.ogg` mono) y el **avatar** (`.png`). Se **publica en
   Modrinth** (decisión del usuario: es una imagen pública y ya hay contenido parecido de la
   comunidad).
+- 2026-12-18: **cara**: la cabeza del avatar del canal de YouTube (800×800, la mayor resolución), solo
+  la cabeza, sin fondo, rata ni hombros.
+- 2026-12-18: las **vacas adultas enamoradas** (al darles trigo) llevan la cara del emote de Twitch
+  **«baityFeliz»** hasta que crían o se les pasa el enamoramiento. Como vanilla no envía «enamorada»
+  al cliente, cada loader lo sincroniza con un *attachment* (NeoForge no deja añadir datos
+  sincronizados a entidades vanilla).
+- 2026-12-18: las «baitys» son el emote animado **«baityBaitychiquito2»** (54 fotogramas de 40 ms, a
+  su velocidad); se mueven, crecen y duran como los corazones.
 
 ## Abierto
 
-1. **Tamaño y sitio de la imagen:** se decide probándolo con la imagen real. De partida: un
-   cuadrado de 0,75 bloques centrado en la cabeza, justo delante del hocico
-   (`BaityFaceLayer.SIZE`, `CENTER_Y`, `FRONT_Z`).
-2. **Recursos reales:** de momento hay audio, cara y partícula provisionales (un pitido y una cara
-   amarilla con «PROVISIONAL»).
+1. **Tamaño y sitio de las caras:** de partida, 0,75 bloques centradas en la cabeza
+   (`BaityFaceLayer.LOOKS`); al usuario le parece bien con las imágenes reales.
+2. **Audio real:** de momento es un pitido provisional.
