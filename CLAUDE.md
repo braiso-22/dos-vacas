@@ -74,5 +74,12 @@ Minecraft mod (Fabric + NeoForge) in Kotlin, made from the template
 
 # This mod
 
-Example mod of the template: a tally stick that counts up to five. Idea and decisions:
-`docs/idea.md`.
+Joke mod: breeding cows or mooshrooms plays «Imagina que tienes 2 vacas», shows «baitys» (Baity
+Bait's avatar) instead of hearts, and calves wear Baity's face until they grow up. Idea:
+`docs/idea.md`; decisions: `docs/requisitos/`.
+
+- Rules in `dosvacas.domain.BaityCows` (by entity type id); `AnimalMixin` → `BaityCow` (particles
+  and sound); `client.BaityFaceLayer` draws the face on the head of cow and mooshroom renderers.
+- `DosVacasClientGameTests` takes screenshots of the calves and the baitys
+  (`versions/<v>-fabric/build/run/clientGameTest/screenshots/`): look at them after touching the face.
+- The audio is a mono `.ogg` (stereo sounds do not fade with distance).

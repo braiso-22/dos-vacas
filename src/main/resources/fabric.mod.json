@@ -3,7 +3,7 @@
   "id": "${id}",
   "version": "${version}",
   "name": "${name}",
-  "description": "Example mod of the template: a tally stick that counts up to five.",
+  "description": "Imagina que tienes 2 vacas: al criar vacas suena Baity, salen «baitys» en vez de corazones y los terneros llevan su cara.",
   "authors": [
     {
       "name": "braiso-22",
@@ -14,22 +14,28 @@
   ],
   "license": "MIT",
   "contact": {
-    "sources": "https://github.com/braiso-22/minecraft-mod-template",
-    "issues": "https://github.com/braiso-22/minecraft-mod-template/issues"
+    "sources": "https://github.com/braiso-22/dos-vacas",
+    "issues": "https://github.com/braiso-22/dos-vacas/issues"
   },
   "environment": "*",
   "entrypoints": {
     "main": [
       {
         "adapter": "kotlin",
-        "value": "examplemod.ExampleModFabric"
+        "value": "dosvacas.DosVacasFabric"
+      }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "dosvacas.DosVacasFabricClient"
       }
     ]
   },
   "mixins": [
-    "example_mod.mixins.json"
+    "dos_vacas.mixins.json"
   ],
-  "accessWidener": "example_mod.ct",
+  "accessWidener": "dos_vacas.ct",
   "depends": {
     "fabricloader": ">=${loader}",
     "fabric-language-kotlin": ">=${flk}",

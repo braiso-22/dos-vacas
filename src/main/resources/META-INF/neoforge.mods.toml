@@ -7,13 +7,13 @@ loaderVersion = "[${kff},)"
 modId = "${id}"
 displayName = "${name}"
 version = "${version}"
-description = "Example mod of the template: a tally stick that counts up to five."
+description = "Imagina que tienes 2 vacas: al criar vacas suena Baity, salen «baitys» en vez de corazones y los terneros llevan su cara."
 authors = "braiso-22 <braisfv22@gmail.com>"
-displayURL = "https://github.com/braiso-22/minecraft-mod-template"
-issueTrackerUrl = "https://github.com/braiso-22/minecraft-mod-template/issues"
+displayURL = "https://github.com/braiso-22/dos-vacas"
+issueTrackerUrl = "https://github.com/braiso-22/dos-vacas/issues"
 
 [[mixins]]
-config = "example_mod.mixins.json"
+config = "dos_vacas.mixins.json"
 
 [[dependencies.${id}]]
 modId = "minecraft"

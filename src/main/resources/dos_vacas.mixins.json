@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dosvacas.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [
+    "AnimalMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

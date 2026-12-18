@@ -1,15 +1,12 @@
-# Example Mod
+# Imagina que tienes 2 vacas
 
-> **Using this template** (delete this block in your mod):
-> 1. «Use this template» on GitHub, then clone the new repo.
-> 2. In `stonecutter.properties.toml` set `mod.id`, `mod.name`, `mod.package` and, when the mod is
->    on Modrinth, `publish.modrinth_id` (plus the `MODRINTH_TOKEN` secret on GitHub).
-> 3. Rename `examplemod` / `example_mod` in `src/` (packages, `fabric.mod.json`,
->    `neoforge.mods.toml`, the mixin config, `<mod id>.ct`, assets) and replace the example.
-> 4. Rewrite this README, `docs/idea.md` and the part of `CLAUDE.md` after the common block.
-> 5. Later changes of the template: `scripts/sync-template.sh`.
+A joke mod in honour of Baity Bait. When two cows breed:
 
-A tally stick that adds a mark each time you use it and starts again after five.
+- you hear **«Imagina que tienes 2 vacas»**;
+- instead of hearts, cows show **«baitys»**, Baity's avatar;
+- the calf wears **Baity's face** until it grows up.
+
+Works with cows (all their variants) and mooshrooms; other animals keep their hearts.
 
 ## Development
 

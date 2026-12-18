@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
-  "id": "example_mod_gametest",
+  "id": "dos_vacas_gametest",
   "version": "1.0.0",
-  "name": "Example Mod game tests",
+  "name": "Imagina que tienes 2 vacas game tests",
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "examplemod.gametest.ExampleGameTests"
+      "dosvacas.gametest.DosVacasGameTests"
+    ],
+    "fabric-client-gametest": [
+      "dosvacas.gametest.DosVacasClientGameTests"
     ]
   },
   "depends": {
-    "example_mod": "*"
+    "dos_vacas": "*"
   }
 }
