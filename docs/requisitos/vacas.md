@@ -27,9 +27,11 @@
   sincronizados a entidades vanilla).
 - 2026-12-18: las «baitys» son el emote animado **«baityBaitychiquito2»** (54 fotogramas de 40 ms, a
   su velocidad); se mueven, crecen y duran como los corazones.
+- 2026-12-18: **audio**: «Imagina que tienes dos vacas» del vídeo de BaityBait «Los videojuegos
+  hacen trampa» (https://www.youtube.com/watch?v=lhZ8YyHZpc0, 3:46,18–3:47,62), en `.ogg` mono a
+  44,1 kHz, normalizado.
 
 ## Abierto
 
 1. **Tamaño y sitio de las caras:** de partida, 0,75 bloques centradas en la cabeza
    (`BaityFaceLayer.LOOKS`); al usuario le parece bien con las imágenes reales.
-2. **Audio real:** de momento es un pitido provisional.
