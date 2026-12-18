@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "example_mod_gametest",
+  "version": "1.0.0",
+  "name": "Example Mod game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "examplemod.gametest.ExampleGameTests"
+    ]
+  },
+  "depends": {
+    "example_mod": "*"
+  }
+}

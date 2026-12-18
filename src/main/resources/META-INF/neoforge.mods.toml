@@ -1,0 +1,23 @@
+license = "MIT"
+
+modLoader = "kotlinforforge"
+loaderVersion = "[${kff},)"
+
+[[mods]]
+modId = "${id}"
+displayName = "${name}"
+version = "${version}"
+description = "Example mod of the template: a tally stick that counts up to five."
+authors = "braiso-22 <braisfv22@gmail.com>"
+displayURL = "https://github.com/braiso-22/minecraft-mod-template"
+issueTrackerUrl = "https://github.com/braiso-22/minecraft-mod-template/issues"
+
+[[mixins]]
+config = "example_mod.mixins.json"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"
